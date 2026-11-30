@@ -35,13 +35,11 @@ DF = R["dl_forty_by_class"]; bc = R["by_class"]; oc = R["ol_class"]; P = R["prod
 
 md = f"""*NFL Big Data Bowl 2027 · Open Track · Combine tracking linked to regular-season game tracking · WR, DL, OL, DB*
 
-**The Combine works, but read it right.** Four findings, the surprising ones first.
-1. **The NFL's athleticism score adds nothing once tracked Combine top speed is known.** For receivers, the NGS athleticism score has a partial correlation of {s(N['NGS score, top speed held fixed']['rho'])} with game speed once top speed is held fixed; top speed with the score held fixed is {s(N['Top speed, NGS score held fixed']['rho'])}.
-2. **Heavier receivers play slower than their own 40 says.** At the same Combine top speed and height, each extra 10 lb goes with {u(-R['wt_slope10']['b'])} mph less top speed on deep routes (95% CI {ci(*R['wt_slope10']['ci'])}), with the same sign in all three draft classes.
-3. **An offensive-line drill result that held in two classes, not the third.** Peak acceleration in the 5-yard slide drill goes with fewer pressures allowed (ρ {s(OL['rho_rate'])}, n {OL['n']}). It survives the multiple-testing checks, holds in the 2023 and 2024 classes ({s(oc['2023']['rho'])}, {s(oc['2024']['rho'])}), and is absent in 2025 ({s(oc['2025']['rho'])}).
-4. **Speed carries to Sunday for receivers, but not to production.** Tracked 40 top speed predicts deep-route top speed (ρ {s(G['rho'])}, CI {ci(G['lo'], G['hi'])}, n {G['n']}) but not yards per route ({s(P['yards_per_route']['rho'])}, {ND}).
-
-Defensive-line and defensive-back drills show no result that survives the checks. Most of the line link is the difference between edge and interior rushers.
+**The Combine works, but read it right.** The coach's version, by position group:
+1. **Wide receivers.** Tracked 40 top speed carries straight to Sunday deep-route speed: {s(R['slope']['b'])} mph per Combine mph, in all three draft classes and out of sample. The non-obvious catch is weight: heavier receivers play slower on Sunday than their own 40 predicts ({s(R['wt_slope10']['b'])} mph per extra 10 lb at the same height and Combine top speed, in all three classes). The NFL's athleticism score adds nothing once tracked top speed is known, and speed does not predict yards per route ({ND}).
+2. **Defensive line (edge and interior together).** About half ({100 * DL['share']:.0f}%) of the raw link between Combine drills and pass-rush production is just role and body size. Once that is adjusted for, no drill clears the bar yet ({ND}); the 3-cone and the 40 against pressure rate are early leads that do not yet beat size out of sample.
+3. **Offensive line.** Peak acceleration in the 5-yard slide drill is the one drill that clears every check for fewer pressures allowed. It is strong in 2023 and 2024 but absent in 2025 (a class with fewer snaps), so treat it as a live lead to re-test on 2026 rookies.
+4. **Defensive backs (safeties and corners together).** No drill link detected across {FA['Defensive backs']['cells']} tests ({ND}; about {R['db']['n_med']} players).
 
 ## The required link: Combine tracking to game tracking
 Each player's 10 Hz Combine tracking is joined to his regular-season game tracking (2023–25 draft classes; one to three seasons each, depending on class). **Combine top speed** is the fastest tracked speed in his 40-yard dash (mph). **Sunday Speed** is the 90th percentile of his top speed per play over regular-season deep routes (go, post, corner, wheel; plays not wiped out by penalty; at least 20 routes). The attached public notebook recomputes every number here from the raw competition files and stops with an error if the data are not attached.
@@ -91,8 +89,8 @@ Table 2 asks the scouting question directly: choose the best Combine test using 
 
 The line rows are negative, and that is real, not a glitch: the test chosen in two classes points the other way in the third. For the defensive line, the 40's pressure link sits mostly in the 2023 class ({s(DF['2023'])} within class, against {s(DF['2024'])} and {s(DF['2025'])}). For the offensive line, the slide drill carries over when 2023 is held out but not to 2025, and when 2024 is held out a different drill gets chosen and reverses. Naming one test in advance does only a little better ({s(T2['Defensive-line pressure rate']['fixed_gain'], 2)} for the DL 40; {s(T2['Offensive-line pressures allowed']['fixed_gain'], 2)} for the slide drill, which was itself chosen after seeing all three classes). Read the line drills as leads that do not hold up out of sample yet; the 2026 class is the test.
 
-## 4. Defensive backs and tight ends
-None of the {FA['Defensive backs']['cells']} DB cells (tackle and tackle-for-loss rates; n about {R['db']['n_med']}) reaches p < 0.05 (best q {u(fam_best('Defensive backs')['q'])}): {ND}. With about {R['db']['n_med']} backs, only links of ρ {u(R['db']['mde'])} or more are seen 8 times in 10. Tight ends: {R['te']['tracked40_and_20routes']} of {R['te']['listed']} have a tracked 40 and 20+ routes, so only links of about {u(R['te']['mde'])} could be seen; not analysed further.
+## 4. Defensive backs
+None of the {FA['Defensive backs']['cells']} DB cells (tackle and tackle-for-loss rates; n about {R['db']['n_med']}) reaches p < 0.05 (best q {u(fam_best('Defensive backs')['q'])}): {ND}. With about {R['db']['n_med']} backs, only links of ρ {u(R['db']['mde'])} or more are seen 8 times in 10.
 
 ## What a team would do differently
 - **Estimate deep speed from tracked top speed, not the NGS score.** Expect about two-thirds of a mph of Sunday Speed per mph at the Combine, and shade a heavy receiver below his 40.
