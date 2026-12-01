@@ -1,6 +1,6 @@
 # v3 title and cover (12/01/2026)
 
-**Title (copy & paste, 75 characters; Kaggle's Writeup title limit is 80):** The Combine Works, but Read It Right: What Translates Through Role and Size
+**Title (copy & paste, 70 characters; Kaggle's Writeup title limit is 80):** The Combine Works, but Read It Right: Position and Body Size on Sunday
 
 **Subtitle:** NFL Big Data Bowl 2027 · Open Track · Combine tracking linked to regular-season game tracking · WR, DL, OL, DB
 
