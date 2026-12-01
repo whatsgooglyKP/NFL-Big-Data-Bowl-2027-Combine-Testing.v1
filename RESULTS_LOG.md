@@ -1006,3 +1006,12 @@ Kevin asked to rewrite the writeup for the Grand Prize Track and to recolor the 
 **Thumbnails.** `v3/make_social_thumbnail.py` now draws the left panel (Combine 40 top speed → Sunday deep-route speed) in green (`#22C55E` / `#4ADE80`) and the right panel (weight catch) in red (`#EF4444` / `#F87171`), including dots, trend lines, soft confidence bands, and callout badges, on the `#0B132B` navy field, with a full-width green-to-red top stripe. Extra space was added above the footer so the x-axis labels are not clipped. Re-rendered and visually inspected: `v3/social_thumbnail_v3.png` (1600×900, 16:9) and `v3/kaggle_thumbnail_2x1.png` (1120×560, exact 2:1 for Kaggle's 560×280 Card and Thumbnail Image slot). Numbers re-verified against `v2/results_v2.json` (n=62, slope +0.67 mph/mph, weight catch −0.20 mph per 10 lb). No player names or IDs.
 
 **Writeup body** is unchanged (still Open Track; still closes with how coaches, GMs, and scouts can use these findings). Strict tokens still 1,992; words only 1,880; 6 figures + 2 tables = 8 visuals; no H1; standing rules pass. No Kaggle push (notebook v6 unchanged).
+
+## 12/01/2026 (America/New_York) — Demo script and 1080p Project Media video
+
+Wrote a 226-word, 6-scene coach-ready demo script (`v3/demo_video_script.md`) and rendered a broadcast-style 1080p video for the Kaggle Writeup Project Media YouTube slot. Core framing remains **The Combine works, but read it right** (position and body size). Every on-screen and spoken number is taken from `v3/writeup_for_kaggle_v3.md`. Draft slot, pick, and round are never used; no athletic comps; no raw or per-player files.
+
+**Video.** `v3/bdb2027_demo_video.mp4` is 1920×1080, 30 fps, H.264 High/yuv420p + AAC 48 kHz stereo, **93.633 seconds**, 3.2 MB. Voiceover is Microsoft neural TTS `en-US-AndrewNeural` at −5% rate, with scene lengths matched to the spoken clips plus a short pad so lines are never rushed or clipped. A voice-free cut, `v3/bdb2027_demo_video_silent.mp4` (1.9 MB, same picture), is included if Kevin wants to record his own narration. Palette matches the green/red navy thumbnails (`#0B132B`, `#22C55E`, `#EF4444`). Visual QA: one encoded keyframe from every scene was inspected — no clipped text, no overlapping labels, charts and numbers legible. Renderer: `v3/make_demo_video.py`.
+
+**Sync.** MP4s are not committed to git (`.gitignore` `*.mp4`); they are uploaded to the project Google Drive folder with the script. No Kaggle push.
+

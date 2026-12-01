@@ -67,3 +67,7 @@ out/ssoe_leaderboard.csv
 out/sunday_speed_players.csv
 out/wr_route_lead_players.csv
 out/wr_te_robust_players.csv
+
+# Demo video binaries are uploaded to Drive, not git (they exceed 5 MB)
+*.mp4
+v3/demo_keyframes/
