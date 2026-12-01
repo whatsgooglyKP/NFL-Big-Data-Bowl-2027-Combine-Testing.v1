@@ -9,7 +9,9 @@ The sample is recomputed live from the competition CSVs via v2/v2_analysis.py
 (same pipeline as the v2 writeup). Player names, IDs, and draft slot/pick/round
 are never printed or saved. Aggregate verification only.
 
-Output: /workspace/bdb2027/v3/social_thumbnail_v3.png
+Outputs:
+    /workspace/bdb2027/v3/social_thumbnail_v3.png (1600x900, 16:9)
+    /workspace/bdb2027/v3/kaggle_thumbnail_2x1.png (1120x560, 2:1, Kaggle card)
 """
 from __future__ import annotations
 
@@ -33,6 +35,7 @@ ROOT = Path("/workspace/bdb2027")
 V2 = ROOT / "v2"
 V3 = ROOT / "v3"
 OUT_PNG = V3 / "social_thumbnail_v3.png"
+OUT_KAGGLE = V3 / "kaggle_thumbnail_2x1.png"
 RESULTS_V2 = V2 / "results_v2.json"
 ANON_CACHE = Path("/tmp/bdb2027_wr_scatter_anon.csv")  # no IDs/names; reruns only
 
@@ -53,17 +56,16 @@ BG = "#0B132B"
 PANEL = "#121A2F"
 PANEL_EDGE = "#1E293B"
 TITLE = "#F8FAFC"
-BLUE = "#38BDF8"
-BLUE_PT = "#7DD3FC"
-CORAL = "#F97316"
-CORAL_PT = "#FDBA74"
+GREEN = "#22C55E"
+GREEN_PT = "#4ADE80"
+RED = "#EF4444"
+RED_PT = "#F87171"
 SLATE = "#94A3B8"
 SLATE_DIM = "#64748B"
 GRID = "#243044"
-BADGE_LEFT_BG = "#0C1E36"
-BADGE_RIGHT_BG = "#23150E"
+BADGE_LEFT_BG = "#0A1F14"
+BADGE_RIGHT_BG = "#1F0C0C"
 FOOTER_BG = "#080E1F"
-ACCENT_BAR = BLUE
 
 # --------------------------------------------------------------------------- fonts
 FONT_ROOT = Path("/usr/share/fonts/truetype/sand-box")
@@ -211,8 +213,8 @@ def _style_ax(ax, accent: str) -> None:
         lab.set_color(SLATE)
 
 
-def _label(ax, xlabel: str, ylabel: str) -> None:
-    ax.set_xlabel(xlabel, fontproperties=fp("ssp_semibold", 12), color=SLATE, labelpad=8)
+def _label(ax, xlabel: str, ylabel: str, labelpad: float = 10) -> None:
+    ax.set_xlabel(xlabel, fontproperties=fp("ssp_semibold", 12), color=SLATE, labelpad=labelpad)
     ax.set_ylabel(ylabel, fontproperties=fp("ssp_semibold", 11.5), color=SLATE, labelpad=8)
 
 
@@ -251,64 +253,134 @@ def _badge(fig, x0, y0, w, h, title, sub, accent, face) -> None:
     )
 
 
-def render(wr: pd.DataFrame, stats: dict) -> None:
-    # Render at 2x (3200x1800) then Lanczos-downscale to 1600x900 for crisp type.
-    fig = plt.figure(figsize=(16, 9), dpi=200, facecolor=BG)
+def _top_stripe(fig) -> None:
+    """Full-width green-to-red accent stripe (extends cleanly across the figure)."""
+    axb = fig.add_axes([0.0, 0.985, 1.0, 0.015])
+    axb.set_axis_off()
+    # Green → soft white → red, so the stripe matches both panels.
+    grad = np.linspace(0, 1, 512).reshape(1, -1)
+    cmap = mpl.colors.LinearSegmentedColormap.from_list(
+        "bdb_stripe", ["#22C55E", "#86EFAC", "#F8FAFC", "#FCA5A5", "#EF4444"],
+    )
+    axb.imshow(grad, aspect="auto", cmap=cmap, extent=[0, 1, 0, 1], interpolation="bicubic")
+    axb.set_xlim(0, 1)
+    axb.set_ylim(0, 1)
 
-    # Top accent bar
-    fig.add_artist(Rectangle((0, 0.985), 1, 0.015, transform=fig.transFigure,
-                             facecolor=ACCENT_BAR, edgecolor="none", zorder=10))
 
-    # Footer strip
-    fig.add_artist(Rectangle((0, 0), 1, 0.078, transform=fig.transFigure,
+def _bootstrap_band(x: np.ndarray, y: np.ndarray, xs: np.ndarray, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    coef = np.polyfit(x, y, 1)
+    rng = np.random.default_rng(seed)
+    band = np.array([
+        np.polyval(np.polyfit(x[i], y[i], 1), xs)
+        for i in (rng.integers(0, len(x), len(x)) for _ in range(1000))
+    ])
+    lo, hi = np.percentile(band, [2.5, 97.5], axis=0)
+    return np.polyval(coef, xs), lo, hi
+
+
+def _save_png(fig, dest: Path, size: tuple[int, int]) -> None:
+    tmp = Path(f"/tmp/bdb2027_{dest.stem}_hires.png")
+    fig.savefig(tmp, dpi=200, facecolor=BG, edgecolor="none")
+    plt.close(fig)
+    im = Image.open(tmp).convert("RGB")
+    src_aspect = im.size[0] / im.size[1]
+    dest_aspect = size[0] / size[1]
+    if abs(src_aspect - dest_aspect) > 1e-6:
+        raise RuntimeError(f"Aspect mismatch: rendered {im.size} vs target {size}")
+    if im.size[0] < size[0] or im.size[1] < size[1]:
+        raise RuntimeError(f"Rendered {im.size} is smaller than target {size}")
+    out = im.resize(size, Image.Resampling.LANCZOS)
+    out = ImageEnhance.Sharpness(out).enhance(1.12)
+    out.save(dest, "PNG", dpi=(200, 200), optimize=True)
+    tmp.unlink(missing_ok=True)
+    print(f"Wrote {dest}  size={out.size}  from {im.size}  dpi=200")
+
+
+def render(wr: pd.DataFrame, stats: dict, kind: str = "social") -> None:
+    """Render the social 16:9 thumbnail or the Kaggle 2:1 card on the same navy field."""
+    if kind == "social":
+        # 16:9 at 2x (3200x1800) then Lanczos-downscale to 1600x900.
+        figsize = (16.0, 9.0)
+        dest = OUT_PNG
+        out_size = (1600, 900)
+        footer_h = 0.078
+        # Extra gap above the footer so x-axis descenders never kiss the bar.
+        panel_box_y = 0.128
+        axes_y, axes_h = 0.172, 0.498
+        badge_y, badge_h = 0.690, 0.078
+        header = (0.945, 0.875, 0.812)
+        hairline_y = 0.778
+        footer_text_y = 0.039
+        xlabel_pad = 11
+        title_size, sub_size = 36, 16
+    elif kind == "kaggle":
+        # Native 2:1 at 2x (2240x1120) then Lanczos-downscale to 1120x560.
+        # Zero cropping: the full composition is drawn on #0B132B, stripe across all 1120 px.
+        figsize = (16.0, 8.0)
+        dest = OUT_KAGGLE
+        out_size = (1120, 560)
+        footer_h = 0.092
+        panel_box_y = 0.148
+        axes_y, axes_h = 0.198, 0.455
+        badge_y, badge_h = 0.672, 0.082
+        header = (0.938, 0.862, 0.798)
+        hairline_y = 0.762
+        footer_text_y = 0.046
+        xlabel_pad = 12
+        title_size, sub_size = 34, 15
+    else:
+        raise ValueError(f"Unknown render kind: {kind}")
+
+    fig = plt.figure(figsize=figsize, dpi=200, facecolor=BG)
+    _top_stripe(fig)
+
+    # Footer strip (full width)
+    fig.add_artist(Rectangle((0, 0), 1, footer_h, transform=fig.transFigure,
                              facecolor=FOOTER_BG, edgecolor="none", zorder=1))
-    fig.add_artist(Rectangle((0, 0.078), 1, 0.0035, transform=fig.transFigure,
+    fig.add_artist(Rectangle((0, footer_h), 1, 0.0035, transform=fig.transFigure,
                              facecolor="#1E293B", edgecolor="none", zorder=2))
 
     # ---- header
     fig.text(
-        0.04, 0.945,
+        0.04, header[0],
         "NFL BIG DATA BOWL 2027    ·    10 Hz COMBINE TO GAME TRACKING",
         fontproperties=fp("barlow_semibold", 13),
         color=SLATE, ha="left", va="center", zorder=5,
     )
     fig.text(
-        0.04, 0.875,
+        0.04, header[1],
         "The Combine Works, but Read It Right",
-        fontproperties=fp("barlow_extrabold", 36),
+        fontproperties=fp("barlow_extrabold", title_size),
         color=TITLE, ha="left", va="center", zorder=5,
     )
     fig.text(
-        0.04, 0.812,
+        0.04, header[2],
         "Speed carries straight to Sunday—until body weight gets in the way",
-        fontproperties=fp("ssp_regular", 16),
+        fontproperties=fp("ssp_regular", sub_size),
         color=SLATE, ha="left", va="center", zorder=5,
     )
 
-    # Hairline under header
-    fig.add_artist(Rectangle((0.04, 0.778), 0.92, 0.0022, transform=fig.transFigure,
+    fig.add_artist(Rectangle((0.04, hairline_y), 0.92, 0.0022, transform=fig.transFigure,
                              facecolor="#1E293B", edgecolor="none", zorder=2))
 
-    # ---- callout badges (above the charts, never on top of points)
     _badge(
-        fig, 0.045, 0.690, 0.435, 0.078,
+        fig, 0.045, badge_y, 0.435, badge_h,
         "+0.67 mph on Sunday per Combine mph",
         "rho = +0.58    ·    n = 62    ·    holds in all 3 draft classes & out of sample",
-        BLUE, BADGE_LEFT_BG,
+        GREEN, BADGE_LEFT_BG,
     )
     _badge(
-        fig, 0.520, 0.690, 0.435, 0.078,
+        fig, 0.520, badge_y, 0.435, badge_h,
         "−0.20 mph per extra 10 lb",
         "same direction in all 3 classes    ·    mirrors DL first-step weight catch",
-        CORAL, BADGE_RIGHT_BG,
+        RED, BADGE_RIGHT_BG,
     )
 
-    # ---- chart axes
-    ax1 = fig.add_axes([0.078, 0.148, 0.382, 0.522])
-    ax2 = fig.add_axes([0.553, 0.148, 0.382, 0.522])
+    ax1 = fig.add_axes([0.078, axes_y, 0.382, axes_h])
+    ax2 = fig.add_axes([0.553, axes_y, 0.382, axes_h])
 
-    # Subtle rounded panel behind each chart (slightly larger than the axes)
-    for box in ((0.045, 0.112, 0.435, 0.568), (0.520, 0.112, 0.435, 0.568)):
+    panel_h = (axes_y + axes_h + 0.010) - panel_box_y
+    for box in ((0.045, panel_box_y, 0.435, panel_h), (0.520, panel_box_y, 0.435, panel_h)):
         fig.add_artist(FancyBboxPatch(
             (box[0], box[1]), box[2], box[3],
             boxstyle="round,pad=0.006,rounding_size=0.012",
@@ -316,85 +388,69 @@ def render(wr: pd.DataFrame, stats: dict) -> None:
             transform=fig.transFigure, zorder=0,
         ))
 
-    # ========== LEFT: Combine 40 top speed vs Sunday deep-route speed
+    # ========== LEFT: Combine 40 top speed vs Sunday deep-route speed (green)
     x = wr.c_top_mph.to_numpy(float)
     y = wr.sunday_speed_mph.to_numpy(float)
     xs = np.linspace(x.min(), x.max(), 80)
-    coef = np.polyfit(x, y, 1)
-    rng = np.random.default_rng(SEED)
-    band = np.array([
-        np.polyval(np.polyfit(x[i], y[i], 1), xs)
-        for i in (rng.integers(0, len(x), len(x)) for _ in range(1000))
-    ])
-    lo, hi = np.percentile(band, [2.5, 97.5], axis=0)
+    fit, lo, hi = _bootstrap_band(x, y, xs, SEED)
 
-    ax1.fill_between(xs, lo, hi, color=BLUE, alpha=0.16, linewidth=0, zorder=1)
-    ax1.plot(xs, np.polyval(coef, xs), color=BLUE, lw=2.8, solid_capstyle="round", zorder=3)
+    ax1.fill_between(xs, lo, hi, color=GREEN, alpha=0.16, linewidth=0, zorder=1)
+    ax1.plot(xs, fit, color=GREEN, lw=2.8, solid_capstyle="round", zorder=3)
     ax1.scatter(
-        x, y, s=62, color=BLUE_PT, edgecolors=BG, linewidths=0.7,
+        x, y, s=62, color=GREEN_PT, edgecolors=BG, linewidths=0.7,
         alpha=0.92, zorder=4,
     )
-    # Comfortable padding so points and the CI band don't kiss the frame
     xpad = (x.max() - x.min()) * 0.10
     ypad = (y.max() - y.min()) * 0.12
     ax1.set_xlim(x.min() - xpad, x.max() + xpad)
     ax1.set_ylim(y.min() - ypad, y.max() + ypad)
-    _style_ax(ax1, BLUE)
-    _label(ax1, "Combine 40 top speed (mph)", "Sunday deep-route speed  (mph)")
+    _style_ax(ax1, GREEN)
+    _label(ax1, "Combine 40 top speed (mph)", "Sunday deep-route speed  (mph)", labelpad=xlabel_pad)
 
-    # ========== RIGHT: added-variable (partial residual) plot
-    wr_x = stats["wt_resid"]
-    wr_y = stats["sun_resid"]
+    # ========== RIGHT: added-variable (partial residual) plot (red)
+    wr_x = np.asarray(stats["wt_resid"], float)
+    wr_y = np.asarray(stats["sun_resid"], float)
     xs2 = np.linspace(wr_x.min(), wr_x.max(), 80)
-    coef2 = np.polyfit(wr_x, wr_y, 1)
+    fit2, lo2, hi2 = _bootstrap_band(wr_x, wr_y, xs2, SEED)
 
     ax2.axhline(0, color=SLATE_DIM, lw=0.9, ls="--", zorder=1, alpha=0.7)
     ax2.axvline(0, color=SLATE_DIM, lw=0.9, ls="--", zorder=1, alpha=0.7)
-    ax2.plot(xs2, np.polyval(coef2, xs2), color=CORAL, lw=9.0, alpha=0.30, solid_capstyle="round", zorder=3)
-    ax2.plot(xs2, np.polyval(coef2, xs2), color=CORAL, lw=2.8, solid_capstyle="round", zorder=4)
+    ax2.fill_between(xs2, lo2, hi2, color=RED, alpha=0.16, linewidth=0, zorder=2)
+    ax2.plot(xs2, fit2, color=RED, lw=9.0, alpha=0.28, solid_capstyle="round", zorder=3)
+    ax2.plot(xs2, fit2, color=RED, lw=2.8, solid_capstyle="round", zorder=4)
     ax2.scatter(
-        wr_x, wr_y, s=62, color=CORAL_PT, edgecolors=BG, linewidths=0.7,
+        wr_x, wr_y, s=62, color=RED_PT, edgecolors=BG, linewidths=0.7,
         alpha=0.92, zorder=5,
     )
     xpad2 = (wr_x.max() - wr_x.min()) * 0.10
     ypad2 = (wr_y.max() - wr_y.min()) * 0.12
     ax2.set_xlim(wr_x.min() - xpad2, wr_x.max() + xpad2)
     ax2.set_ylim(wr_y.min() - ypad2, wr_y.max() + ypad2)
-    _style_ax(ax2, CORAL)
+    _style_ax(ax2, RED)
     _label(
         ax2,
         "Weight (lb), adjusted for height & 40 top speed",
         "Sunday speed\nresidual (mph)",
+        labelpad=xlabel_pad,
     )
 
-    # ---- footer (one concise line, as specified)
     fig.text(
-        0.50, 0.039,
+        0.50, footer_text_y,
         "Also inside:  DL 10-yd split  →  first-second rush speed lead (+0.40)"
         "     ·     OL 5-yd slide drill (2023–24)"
         "     ·     Data: NFL Big Data Bowl 2027 (CC BY-NC 4.0)",
-        fontproperties=fp("ssp_regular", 10.2),
+        fontproperties=fp("ssp_regular", 10.2 if kind == "social" else 9.6),
         color=SLATE, ha="center", va="center", zorder=5,
     )
 
-    tmp = Path("/tmp/bdb2027_social_thumbnail_2x.png")
-    fig.savefig(tmp, dpi=200, facecolor=BG, edgecolor="none")
-    plt.close(fig)
-
-    im = Image.open(tmp).convert("RGB")
-    if im.size != (3200, 1800):
-        raise RuntimeError(f"Unexpected 2x size {im.size}; expected (3200, 1800)")
-    out = im.resize((1600, 900), Image.Resampling.LANCZOS)
-    out = ImageEnhance.Sharpness(out).enhance(1.12)
-    out.save(OUT_PNG, "PNG", dpi=(200, 200), optimize=True)
-    tmp.unlink(missing_ok=True)
-    print(f"Wrote {OUT_PNG}  size={out.size}  dpi=200")
+    _save_png(fig, dest, out_size)
 
 
 def main() -> None:
     wr = load_wr_sample()
     stats = verify(wr)
-    render(wr, stats)
+    render(wr, stats, kind="social")
+    render(wr, stats, kind="kaggle")
 
 
 if __name__ == "__main__":

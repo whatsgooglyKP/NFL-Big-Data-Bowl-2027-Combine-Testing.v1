@@ -992,3 +992,17 @@ Pushed a presentation-only polish of the v3 notebook as **version 6** of the pub
 ## 12/01/2026 (America/New_York) — v3 writeup close: how coaches, GMs, and scouts can use these findings
 
 Moved **Methods and limitations** above the close and retitled the last section **How coaches, GMs, and scouts can use these findings**, with three role-specific bullets (Scouts, GMs, Coaches) using only the verified v3 findings. No new claims; no Kaggle push (notebook v6 unchanged). Strict tokens still 1,992; 6 figures + 2 tables = 8 visuals; no H1. Paste-ready markdown and the v3 Google Doc were updated in Drive; this log entry also appended there.
+
+---
+
+## 12/01/2026 (America/New_York) — Green/red thumbnails; Kaggle title (75 chars); Grand Prize is not an entry track
+
+Kevin asked to rewrite the writeup for the Grand Prize Track and to recolor the social thumbnail (green and red dots and trend lines). Official Kaggle Rules were checked first; the writeup was **not** switched to Grand Prize.
+
+**Official track rules** (Kaggle Rules, Competition-Specific Terms §5, https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/rules, retrieved via the authenticated Kaggle API on 12/01/2026): total prizes $100,000. Open Track $45,000 (3 finalists $10,000, 3 runners-up $5,000). University Track $45,000 (same split). Grand Prize $10,000, Combine Presentation Winner (1). Exact official wording: "Each of the finalists from the Open and University tracks will receive an invitation to present at the 2027 NFL Scouting Combine, where one team will win an additional $10,000 Grand Prize. Submissions should not be made directly to the Grand Prize track, as it represents an additional award available only to invited Finalists." The writeup metadata line therefore stays **Open Track**. `kaggle_upload/writeup_v3/TITLE_AND_COVER.md` now records this rule so the form is filled correctly. The official NFL Operations page also lists only two entry tracks (it still uses the earlier "Undergraduate/Graduate Track" label; Kaggle's Rules/Overview are the binding source).
+
+**Title.** Kaggle Writeup titles are limited to 80 characters. The paste-ready title is **The Combine Works, but Read It Right: What Translates Through Role and Size** (75 characters).
+
+**Thumbnails.** `v3/make_social_thumbnail.py` now draws the left panel (Combine 40 top speed → Sunday deep-route speed) in green (`#22C55E` / `#4ADE80`) and the right panel (weight catch) in red (`#EF4444` / `#F87171`), including dots, trend lines, soft confidence bands, and callout badges, on the `#0B132B` navy field, with a full-width green-to-red top stripe. Extra space was added above the footer so the x-axis labels are not clipped. Re-rendered and visually inspected: `v3/social_thumbnail_v3.png` (1600×900, 16:9) and `v3/kaggle_thumbnail_2x1.png` (1120×560, exact 2:1 for Kaggle's 560×280 Card and Thumbnail Image slot). Numbers re-verified against `v2/results_v2.json` (n=62, slope +0.67 mph/mph, weight catch −0.20 mph per 10 lb). No player names or IDs.
+
+**Writeup body** is unchanged (still Open Track; still closes with how coaches, GMs, and scouts can use these findings). Strict tokens still 1,992; words only 1,880; 6 figures + 2 tables = 8 visuals; no H1; standing rules pass. No Kaggle push (notebook v6 unchanged).
