@@ -1,3 +1,4 @@
+data
 data/
 .venv/
 __pycache__/
@@ -67,3 +68,8 @@ out/ssoe_leaderboard.csv
 out/sunday_speed_players.csv
 out/wr_route_lead_players.csv
 out/wr_te_robust_players.csv
+
+# DB coverage explore: never commit per-player or play-level extracts
+db_explore/*players*
+db_explore/*_play_*.parquet
+db_explore/*_frames*.parquet
