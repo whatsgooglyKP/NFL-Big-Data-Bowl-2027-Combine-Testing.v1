@@ -977,3 +977,12 @@ Pushed `kaggle_upload/kernel_v3` as **version 5** of the public notebook kevinpo
 
 **Writeup.** Caveat that the DL tracking numbers lived only in `dl_explore/` / were not yet in the public notebook was removed. The attached-notebook line now says version 5 recomputes every number live. Strict tokens 1,992, 6 figures + 2 tables = 8 visuals, no H1. Not a new Kaggle Writeup submission; Kevin still pastes and submits on the website.
 
+---
+
+## 12/01/2026 (America/New_York) — Public notebook version 6 COMPLETE (readability polish; numbers unchanged)
+
+Pushed a presentation-only polish of the v3 notebook as **version 6** of the public notebook kevinpolymath/read-the-combine-through-body-size (`is_private: false`, competition data attached). Added a coach-friendly top cell (title, four-position highlights, how-to-read note) and collapsed all 14 code cells (`_kg_hide-input`). No calculation, seed, or data-logic changes. `v2/` and `kaggle_upload/kernel_v2/` remain the version-4 backup.
+
+**Kaggle run.** Status COMPLETE. `GATE (Combine tracking -> regular-season performance): PASS`. Six figures written (fig1–fig6), byte-identical to version 5. Aggregate `results_v3.json` matches version 5 identically except wall-clock `notes.runtime_s` (2,816 s vs 2,483 s on version 5). Analysis runtime 2,816 s (~47 min); overall kernel session about 4,412 s (~74 minutes).
+
+**Writeup.** Attached-notebook line updated from version 5 to version 6. Strict tokens still 1,992; 6 figures + 2 tables = 8 visuals; no H1. Not a new Kaggle Writeup submission; Kevin still pastes and submits on the website.
