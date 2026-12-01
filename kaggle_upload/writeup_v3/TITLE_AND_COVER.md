@@ -8,4 +8,4 @@
 
 **Cover:** the v2 cover was not regenerated. Check it before use.
 
-**Attach:** the public notebook kevinpolymath/read-the-combine-through-body-size, now version 5 (the v3 notebook; Kaggle run COMPLETE, GATE PASS, 6 figures, 12/01/2026). The writeup line "The attached public notebook (version 5) recomputes every number here" is true. `v2/` and `kaggle_upload/kernel_v2/` remain the version-4 backup.
+**Attach:** the public notebook kevinpolymath/read-the-combine-through-body-size, now version 6 (the v3 notebook; Kaggle run COMPLETE, GATE PASS, 6 figures, 12/01/2026). The writeup line "The attached public notebook (version 6) recomputes every number here" is true. `v2/` and `kaggle_upload/kernel_v2/` remain the version-4 backup.
