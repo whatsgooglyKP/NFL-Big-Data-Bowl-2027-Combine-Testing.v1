@@ -23,7 +23,7 @@ Each player's 10 Hz Combine tracking is joined to his regular-season game tracki
 *Table 1. Who is in the sample, and whether the receiver link survives other samples. 62 of 106 is 58%: results describe receivers who ran a tracked 40 and saw enough deep routes. 7 of the 62 were undrafted (11%, against 28% of the 106), a description of who is in the sample, not a variable.*
 
 ## 1. Receivers: speed carries over, the NGS score doesn't help
-Each extra mph of Combine top speed goes with 0.67 mph more Sunday Speed (CI 0.46 to 0.88; a line that resists outliers gives 0.73). The link is positive in every draft class (+0.49 n 23; +0.76 n 23; +0.60 n 16; Figure 1) and holds using rookie-season routes only or only a player's first 20 or 30 deep routes (Table 1).
+Each extra mph of Combine top speed goes with 0.67 mph more Sunday Speed (CI 0.46 to 0.88; a line that resists outliers gives 0.73). The link is positive in every draft class (+0.49 n 23; +0.76 n 23; +0.60 n 16; Figure 1) and holds on rookie-season routes or a player's first 20 or 30 deep routes (Table 1).
 
 ![Figure 1](figs/fig1_wr_speed_carries_over.png)
 
@@ -38,7 +38,7 @@ Each extra mph of Combine top speed goes with 0.67 mph more Sunday Speed (CI 0.4
 **Production.** Sunday Speed does not relate to yards per route (−0.02, CI −0.27 to +0.21), deep yards per deep route (+0.01) or targets per deep route (+0.05): **NOT DETECTED (low power)**, MDE 0.34. Speed tells you who is fast on deep routes, not who produces.
 
 ## 2. Linemen
-**Defensive line.** An earlier version compared adjusted links with a raw baseline built from smoothed rates, which inflated the raw link through edge-versus-interior structure. Here the ladder uses as-reported rates (Figure 4). Across 21 drill-by-outcome cells (pressure, sack and tackle-for-loss rates; n 34 to 78), the median class-adjusted ρ is +0.36; adding edge/interior leaves +0.17 and adding weight and height leaves +0.17. About half the link (53%) is shared with role and size, and nearly all of that is role alone; the share is imprecise (resampling range 13% to 99%).
+**Defensive line.** The ladder uses as-reported rates (Figure 4); a smoothed-rate baseline had inflated the raw link through edge-versus-interior structure. Across 21 drill-by-outcome cells (pressure, sack and tackle-for-loss rates; n 34 to 78), the median class-adjusted ρ is +0.36; adding edge/interior leaves +0.17 and adding weight and height leaves +0.17. About half the link (53%) is shared with role and size, and nearly all of that is role alone; the share is imprecise (resampling range 13% to 99%).
 
 ![Figure 4](figs/fig4_dl_ladder.png)
 
@@ -67,21 +67,21 @@ Table 2 asks the scouting question directly: choose the best Combine test using 
 
 *Table 2. Held-out gain in R² from adding the best Combine test to a size-only model (tests that run the expected way, measured for 80%+ of players). With 5 outcomes, only bold rows clear 0.05/5.*
 
-The line rows are negative, and that is real, not a glitch: the test chosen in two classes points the other way in the third. For the defensive line, the 40's pressure link sits mostly in the 2023 class (+0.40 within class, against +0.15 and +0.10). For the offensive line, the slide drill carries over when 2023 is held out but not to 2025, and when 2024 is held out a different drill gets chosen and reverses. Naming one test in advance does only a little better (+0.03 for the DL 40; +0.07 for the slide drill, which was itself chosen after seeing all three classes). Read the line drills as leads that do not hold up out of sample yet; the 2026 class is the test.
+The line rows are negative, and the test chosen in two classes points the other way in the third. For the defensive line, the 40's pressure link sits mostly in the 2023 class (+0.40 within class, against +0.15 and +0.10). For the offensive line, the slide drill carries over when 2023 is held out but not to 2025, and when 2024 is held out a different drill gets chosen and reverses. Naming one test in advance does only a little better (+0.03 for the DL 40; +0.07 for the slide drill, itself chosen after seeing all three classes). Read the line drills as leads that do not hold up out of sample yet; the 2026 class is the test.
 
 ## 4. Defensive backs
 None of the 8 DB cells (tackle and tackle-for-loss rates; n about 62) reaches p < 0.05 (best q 0.53): **NOT DETECTED (low power)**. With about 62 backs, only links of ρ 0.37 or more are seen 8 times in 10.
 
-## What a team would do differently
-- **Estimate deep speed from tracked top speed, not the NGS score.** Expect about two-thirds of a mph of Sunday Speed per mph at the Combine, and shade a heavy receiver below his 40.
-- **Don't expect speed to buy production.** Pay for deep speed as a skill, not as a forecast of yards.
-- **Read line drills within role and weight,** re-test the 10-yard-split first-step lead and the OL slide drill on 2026 rookies, and shade heavy linemen below their split.
-
 ## Methods and limitations
 - **Correlation, not cause.** No blocker or quarterback tracks are linked, so pressure results also reflect teammates and schemes.
-- **Selection.** Players need a tracked drill and enough snaps; skipped drills and unplayed seasons are not random. 2023 players have three seasons, 2025 players one.
-- **Multiplicity.** We explored more than the 67 cells shown (Burst Score recipes, clustering, other drills), so even adjusted p-values are optimistic. The receiver speed link is the result least exposed to this.
+- **Selection.** Players need a tracked drill and enough snaps; skipped drills are not random. 2023 players have three seasons, 2025 players one.
+- **Multiplicity.** We explored more than the 67 cells shown, so even adjusted p-values are optimistic. The receiver speed link is least exposed.
 - **Small samples.** Intervals are wide; **NOT DETECTED (low power)** means below the MDE, not no link.
 - **Reproducibility.** Seed 2027; rank correlations hold class, weight and height fixed; p from residual shuffles; intervals from 2,000 player resamples.
+
+## How coaches, GMs, and scouts can use these findings
+- **Scouts:** Grade receiver deep speed from tracked 40 top speed, not the NGS score: about two-thirds of a mph on Sunday per Combine mph, and shade heavier receivers below their 40. Read DL drills within role and weight, and shade heavier linemen below their 10-yard split.
+- **GMs:** Pay for deep speed as a vertical-threat skill, not a forecast of yards per route. Treat the DL 10-yard-split first-step lead and the OL 5-yard slide drill as live leads to re-test on 2026 rookies before weighting them heavily.
+- **Coaches:** Match deep-route roles and pass-rush deployment to size-adjusted speed and first-step burst; heavier players lose a step relative to their Combine times in games.
 
 Data: NFL Big Data Bowl 2027 competition files (CC BY-NC 4.0). Draft slot, pick and round are not used.

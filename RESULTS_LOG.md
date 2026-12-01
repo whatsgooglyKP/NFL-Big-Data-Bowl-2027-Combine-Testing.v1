@@ -986,3 +986,9 @@ Pushed a presentation-only polish of the v3 notebook as **version 6** of the pub
 **Kaggle run.** Status COMPLETE. `GATE (Combine tracking -> regular-season performance): PASS`. Six figures written (fig1–fig6), byte-identical to version 5. Aggregate `results_v3.json` matches version 5 identically except wall-clock `notes.runtime_s` (2,816 s vs 2,483 s on version 5). Analysis runtime 2,816 s (~47 min); overall kernel session about 4,412 s (~74 minutes).
 
 **Writeup.** Attached-notebook line updated from version 5 to version 6. Strict tokens still 1,992; 6 figures + 2 tables = 8 visuals; no H1. Not a new Kaggle Writeup submission; Kevin still pastes and submits on the website.
+
+---
+
+## 12/01/2026 (America/New_York) — v3 writeup close: how coaches, GMs, and scouts can use these findings
+
+Moved **Methods and limitations** above the close and retitled the last section **How coaches, GMs, and scouts can use these findings**, with three role-specific bullets (Scouts, GMs, Coaches) using only the verified v3 findings. No new claims; no Kaggle push (notebook v6 unchanged). Strict tokens still 1,992; 6 figures + 2 tables = 8 visuals; no H1. Paste-ready markdown and the v3 Google Doc were updated in Drive; this log entry also appended there.
