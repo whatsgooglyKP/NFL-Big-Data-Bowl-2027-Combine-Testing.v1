@@ -1,7 +1,5 @@
-# v3 writeup (12/01/2026)
+# v3 writeup and notebook (12/01/2026)
 
-Paste-ready Kaggle writeup. `v2/` and `kaggle_upload/writeup_v2/` are untouched backups.
+Paste-ready Kaggle writeup plus the live-recompute notebook. `v2/` and `kaggle_upload/writeup_v2/` / `kernel_v2/` are untouched backups of version 4.
 
-This draft updates only the defensive-line parts of v2 (coach summary, Section 2, and the team takeaway) with the `dl_explore/` tracking analysis. WR, OL, and DB sections are unchanged. Figures are the same six v2 figures. Nothing has been pushed to Kaggle; Kevin will review first.
-
-New DL tracking numbers were computed in `dl_explore/` and are not in the public Kaggle notebook (version 4).
+The public Kaggle notebook kevinpolymath/read-the-combine-through-body-size version 5 recomputes every v3 number live from the competition files (GATE PASS, 6 figures). WR, OL, and DB sections match v2; the DL tracking follow-up is new. Nothing else should be pushed to Kaggle until Kevin asks.

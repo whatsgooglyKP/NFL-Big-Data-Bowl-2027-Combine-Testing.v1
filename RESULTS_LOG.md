@@ -965,3 +965,15 @@ Scripts: `dl_explore/dl_tracking_explore.py`. Aggregate outputs only (no player 
 
 **v3 writeup.** Drafted on `main` at `v3/writeup_for_kaggle_v3.md` and `kaggle_upload/writeup_v3/writeup_for_kaggle.md` (strict tokens 1,999, 6 figures + 2 tables = 8 visuals, no H1). WR, OL, and DB sections are unchanged from v2. Only the DL coach bullet, the DL part of Section 2, and the team takeaway were updated. Table 2 was not given a new DL tracking row because the lead did not clear family-wide q < 0.05. Not pushed to Kaggle; Kevin will review first.
 
+---
+
+## 12/01/2026 (America/New_York) — Public notebook version 5 COMPLETE (v3 live recompute)
+
+Pushed `kaggle_upload/kernel_v3` as **version 5** of the public notebook kevinpolymath/read-the-combine-through-body-size (`is_private: false`, competition data attached). `v2/` and `kaggle_upload/kernel_v2/` were left as the version-4 backup. No raw competition data or per-player files were uploaded.
+
+**Kaggle run.** Status COMPLETE. `GATE (Combine tracking -> regular-season performance): PASS` at 38 s into the notebook (full v2 recompute and 6 figures written at 1,291 s). DL tracking follow-up finished in 2,483 s. Overall session about 3,798 s (~63 minutes). Six figures written: fig1–fig6. Aggregate `results_v3.json` was produced; no player names or IDs.
+
+**Verification.** Kaggle numbers match the v3 writeup and the local `dl_explore/` results (within 0.005 / 1%, and the lead cells match the local explore values exactly): analysis n 89 (50 Edge, 39 Interior); 323 cells; family-wide survivors 0; official 10-yard split → first-second rush speed ρ +0.402 (CI +0.186 to +0.588), n 72, p 0.0003, q_family 0.097; held-out R² gain +0.059, all folds positive; snap-level clustered p 0.0005 (22,418 snaps); weight given the split ρ −0.312 (p 0.007); weight vs first-second speed (year+role) ρ −0.585; Body Control peak accel ρ +0.313. v2 gate on the same run remains ρ +0.58, n 62, q 0.001.
+
+**Writeup.** Caveat that the DL tracking numbers lived only in `dl_explore/` / were not yet in the public notebook was removed. The attached-notebook line now says version 5 recomputes every number live. Strict tokens 1,992, 6 figures + 2 tables = 8 visuals, no H1. Not a new Kaggle Writeup submission; Kevin still pastes and submits on the website.
+
