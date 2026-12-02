@@ -1015,3 +1015,22 @@ Wrote a 226-word, 6-scene coach-ready demo script (`v3/demo_video_script.md`) an
 
 **Sync.** MP4s are not committed to git (`.gitignore` `*.mp4`); they are uploaded to the project Google Drive folder with the script. No Kaggle push.
 
+
+---
+
+## 12/02/2026 (America/New_York) — Why 2025 OL flattened; public notebook version 7 COMPLETE
+
+Kevin asked why the 2025 OL class was flat on the 5-yard slide-drill link, then to push the finding everywhere.
+
+**Finding (aggregate only).** The old "fewer snaps (median 452 against 975)" explanation was a career-versus-rookie-season artifact. Rookie-season snaps and games match across classes (about 450–470 snaps, 14–15 games). The 2023 and 2024 classes already show the link as rookies (ρ −0.47, n 17; −0.67, n 19) and still show it in the 2025 season (−0.56 each, n 17 and 19). The 2025 slide drill was recorded shorter: median 12.1 s against 15.8–16.0 s, 1.7 against 3.3–3.4 speed peaks, 4.1 against 6.3–6.4 yd of lateral travel, mean peak acceleration 4.86 against 5.98 and 6.11 yd/s². The other six OL drills ran within 9% of their earlier length. Treat 2026 rookies as the real test.
+
+**Public notebook version 7** of kevinpolymath/read-the-combine-through-body-size (`is_private: false`, competition data attached). The live OL cell now recomputes the forensic checks and draws the upgraded 2-panel Figure 5 from the raw competition files. All 14 code cells remain collapsed (`_kg_hide-input`). No raw competition data or per-player files were uploaded.
+
+**Kaggle run.** Status COMPLETE. `GATE (Combine tracking -> regular-season performance): PASS` at 38 s. Six figures written at 1,285 s (fig1–fig6). DL tracking follow-up finished in 2,469 s. Overall session about 3,767 s (~63 minutes). Push 4:39 PM, COMPLETE 5:43 PM America/New_York. Forensic numbers match the local recompute. No player names or IDs in the log or aggregate result files.
+
+**Writeup.** `v3/writeup_for_kaggle_v3.md` and `kaggle_upload/writeup_v3/writeup_for_kaggle.md` are identical. The top OL bullet and the Section 2 Offensive line paragraph replace the snaps explanation with the recording finding. The attached-notebook line now says version 7. Strict tokens 1,986; words only 1,875; 6 figures + 2 tables = 8 visuals; no H1; standing rules pass. Not a new Kaggle Writeup submission; Kevin still pastes and submits on the website.
+
+**GitHub.** Pushed to `origin/main` as `ff27cb5` (notebook, writeup, 2-panel Figure 5). This log entry follows as a later commit.
+
+**Drive** (folder `1N6GSkQOvCFBzObyTuQ-a8lSkqqNkEDQP`): paste-ready markdown `1WU9Lsvz4p1lhbNhjF-xvayZNRO8D29E2`, Google Doc `1du3c0qg_CJ_6OBaEoNgnNTJLSIwR9-31kvHb39L0Xn4`, notebook `1xmJxHbSfBSW0HehhyopIiTOUh4bDG9HX`, upgraded Figure 5 `1nn6P8I9D2rukWKQmNPyZW0IBwkTKROrj` (https://drive.google.com/file/d/1nn6P8I9D2rukWKQmNPyZW0IBwkTKROrj/view). The prior Figure 5 id `1vG6hNRRAC0KFa58uppzoygZOenN3llWq` was left in place as the earlier 4-panel original.
+
