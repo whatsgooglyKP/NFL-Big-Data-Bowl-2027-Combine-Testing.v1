@@ -1,4 +1,4 @@
-# Kernel v3 — public notebook version 5
+# Kernel v3 — public notebook version 7
 
 Same public slug kevinpolymath/read-the-combine-through-body-size (`is_private: false`, competition data attached).
 `kaggle_upload/kernel_v2/` and `v2/` are untouched backups of version 4.

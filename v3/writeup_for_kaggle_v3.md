@@ -3,11 +3,11 @@
 **The Combine works, but read it right.** The coach's version, by position group:
 1. **Wide receivers.** Tracked 40 top speed carries straight to Sunday deep-route speed: +0.67 mph per Combine mph, in all three draft classes and out of sample. The non-obvious catch is weight: heavier receivers play slower on Sunday than their own 40 predicts (−0.20 mph per extra 10 lb at the same height and Combine top speed, in all three classes). The NFL's athleticism score adds nothing once tracked top speed is known, and speed does not predict yards per route (**NOT DETECTED (low power)**).
 2. **Defensive line (edge and interior together).** About half (53%) of the raw link between Combine drills and pass-rush production is just role and body size. No drill clears the bar on pressures or on get-off, first-second burst and rush speed (**NOT DETECTED (low power)**). The best lead is the 10-yard split to first-second rush speed (ρ +0.40, n 72, q 0.10), not confirmed; heavier linemen play slower on that first step than their split predicts.
-3. **Offensive line.** Peak acceleration in the 5-yard slide drill is the one drill that clears every check for fewer pressures allowed. It is strong in 2023 and 2024 but absent in 2025 (a class with fewer snaps), so treat it as a live lead to re-test on 2026 rookies.
+3. **Offensive line.** Peak acceleration in the 5-yard slide drill is the one drill that clears every check for fewer pressures allowed. It shows in the 2023 and 2024 classes (as rookies and again in 2025) but is flat for the 2025 class. Snaps do not explain it; the 2025 drill was recorded shorter, so it may not be the same instrument. Re-test on 2026 rookies.
 4. **Defensive backs (safeties and corners together).** No drill link detected across 8 tests (**NOT DETECTED (low power)**; about 62 players).
 
 ## The required link: Combine tracking to game tracking
-Each player's 10 Hz Combine tracking is joined to his regular-season game tracking (2023–25 draft classes; one to three seasons each, depending on class). **Combine top speed** is the fastest tracked speed in his 40-yard dash (mph). **Sunday Speed** is the 90th percentile of his top speed per play over regular-season deep routes (go, post, corner, wheel; plays not wiped out by penalty; at least 20 routes). The attached public notebook (version 6) recomputes every number here from the raw competition files and stops with an error if the data are not attached.
+Each player's 10 Hz Combine tracking is joined to his regular-season game tracking (2023–25 draft classes; one to three seasons each, depending on class). **Combine top speed** is the fastest tracked speed in his 40-yard dash (mph). **Sunday Speed** is the 90th percentile of his top speed per play over regular-season deep routes (go, post, corner, wheel; plays not wiped out by penalty; at least 20 routes). The attached public notebook (version 7) recomputes every number here from the raw competition files and stops with an error if the data are not attached.
 
 **Terms used throughout.** ρ is a rank correlation; positive means the better athlete does better. *Size-adjusted* means holding draft class, weight and height fixed (plus edge/interior for DL, tackle/interior for OL, corner/safety for DB). Intervals are 95% ranges from resampling players; p-values come from 10,000 shuffles; q is the false-discovery-adjusted p within a position group. **Pressure rate** is pressures per pass-rush snap (DL) or allowed per pass-block snap (OL), as reported. **NOT DETECTED (low power)** means no link above the smallest effect the sample could see 8 times in 10 (the MDE); it is not "no link". Colors: blue is a supported link, grey a null, red a reversal; green, orange and purple are always the 2023, 2024 and 2025 classes.
 
@@ -23,30 +23,30 @@ Each player's 10 Hz Combine tracking is joined to his regular-season game tracki
 *Table 1. Who is in the sample, and whether the receiver link survives other samples. 62 of 106 is 58%: results describe receivers who ran a tracked 40 and saw enough deep routes. 7 of the 62 were undrafted (11%, against 28% of the 106), a description of who is in the sample, not a variable.*
 
 ## 1. Receivers: speed carries over, the NGS score doesn't help
-Each extra mph of Combine top speed goes with 0.67 mph more Sunday Speed (CI 0.46 to 0.88; a line that resists outliers gives 0.73). The link is positive in every draft class (+0.49 n 23; +0.76 n 23; +0.60 n 16; Figure 1) and holds on rookie-season routes or a player's first 20 or 30 deep routes (Table 1).
+Each extra mph of Combine top speed goes with 0.67 mph more Sunday Speed (CI 0.46 to 0.88). The link is positive in every draft class (+0.49 n 23; +0.76 n 23; +0.60 n 16; Figure 1) and holds on rookie-season routes or a player's first 20 or 30 deep routes (Table 1).
 
 ![Figure 1](figs/fig1_wr_speed_carries_over.png)
 
-**The NGS score.** The NFL's athleticism score (a column in the Combine file) correlates only +0.12 with Sunday Speed within draft class (CI −0.14 to +0.36), partly because it rises with weight (ρ +0.39); size-adjusted it is +0.37. Tracked top speed beats it by +0.21 (CI +0.03 to +0.39), and once top speed is known the score adds nothing (−0.03; **NOT DETECTED (low power)**, MDE 0.37; Figure 2). Tracked top speed beats the laser 40 only marginally (+0.06, CI −0.08 to +0.20).
+**The NGS score.** The NFL's athleticism score correlates only +0.12 with Sunday Speed within draft class (CI −0.14 to +0.36), partly because it rises with weight (ρ +0.39); size-adjusted it is +0.37. Tracked top speed beats it by +0.21 (CI +0.03 to +0.39), and once top speed is known the score adds nothing (−0.03; **NOT DETECTED (low power)**, MDE 0.37; Figure 2).
 
 ![Figure 2](figs/fig2_ngs_vs_tracked_speed.png)
 
-**Weight.** Weight barely relates to a receiver's 40 top speed once height is held fixed (ρ −0.19, CI includes zero), yet heavier receivers are slower on Sunday than that speed predicts (partial ρ −0.38, CI −0.57 to −0.14; −0.20 mph per 10 lb, Figure 3). This is an association: the data cannot say whether weight, role, or how he is used on deep routes explains it.
+**Weight.** Weight barely relates to a receiver's 40 top speed once height is held fixed (ρ −0.19, CI includes zero), yet heavier receivers are slower on Sunday than that speed predicts (partial ρ −0.38, CI −0.57 to −0.14; −0.20 mph per 10 lb, Figure 3). This is an association; the data cannot say why.
 
 ![Figure 3](figs/fig3_heavy_receivers_slower.png)
 
-**Production.** Sunday Speed does not relate to yards per route (−0.02, CI −0.27 to +0.21), deep yards per deep route (+0.01) or targets per deep route (+0.05): **NOT DETECTED (low power)**, MDE 0.34. Speed tells you who is fast on deep routes, not who produces.
+**Production.** Sunday Speed does not relate to yards per route (−0.02, CI −0.27 to +0.21): **NOT DETECTED (low power)**, MDE 0.34. Speed tells you who is fast on deep routes, not who produces.
 
 ## 2. Linemen
 **Defensive line.** The ladder uses as-reported rates (Figure 4); a smoothed-rate baseline had inflated the raw link through edge-versus-interior structure. Across 21 drill-by-outcome cells (pressure, sack and tackle-for-loss rates; n 34 to 78), the median class-adjusted ρ is +0.36; adding edge/interior leaves +0.17 and adding weight and height leaves +0.17. About half the link (53%) is shared with role and size, and nearly all of that is role alone; the share is imprecise (resampling range 13% to 99%).
 
 ![Figure 4](figs/fig4_dl_ladder.png)
 
-The 40 against pressure rate is +0.25 size-adjusted (CI +0.00 to +0.48, n 72), a lead that does not survive the checks. Within roles it is +0.22 for edge (n 39) and +0.36 for interior (n 33), both intervals crossing zero (**NOT DETECTED (low power)**; MDE 0.46 and 0.50). Weight is only weakly tied to pressure (−0.15, CI −0.34 to +0.05).
+The 40 against pressure rate is +0.25 size-adjusted (CI +0.00 to +0.48, n 72), a lead that does not survive the checks. Within roles it is +0.22 for edge (n 39) and +0.36 for interior (n 33), both intervals crossing zero (**NOT DETECTED (low power)**; MDE 0.46 and 0.50).
 
 A 12/2026 follow-up ran 323 cells against get-off, first-second burst, rush speed and time to pressure (n 30–89). Nothing survived false-discovery control (best q 0.097). Unconfirmed lead is the 10-yard split to first-second rush speed, ρ +0.40 (CI +0.19 to +0.59, n 72, p 0.0003), positive in every class and role, held-out R² +0.059 in every fold, snap-level p 0.0005 (22,418 snaps). Weight goes with a slower first step after the split (partial ρ −0.31, CI −0.51 to −0.06, n 72, p 0.007).
 
-**Offensive line.** Slide-drill peak acceleration (largest 0.1-second speed gain, averaged over attempts) goes with fewer pressures allowed, size-adjusted ρ −0.50 (CI −0.67 to −0.26, n 66). It is the only one of 29 OL tests that survives both the false-discovery check (q 0.003) and the best-of-N check (p 0.004). But it comes from two classes (Figure 5): −0.43 (n 23) and −0.76 (n 23), then +0.04 in 2025 (n 20, CI −0.43 to +0.52). The 2025 class differs from the others (shuffle p 0.010) and has fewer snaps (median 452 against 975 for 2023), which makes its rates noisier; we cannot tell whether that explains it. Without 2025 the link is −0.57 (n 46), a cut chosen after seeing the data. Treat it as a hypothesis to re-test on the 2026 class.
+**Offensive line.** Slide-drill peak acceleration (largest 0.1-second speed gain) goes with fewer pressures allowed, size-adjusted ρ −0.50 (CI −0.67 to −0.26, n 66). It is the only one of 29 OL tests that survives both the false-discovery check (q 0.003) and the best-of-N check (p 0.004). By class (Figure 5) it is −0.43 (n 23) and −0.76 (n 23), then +0.04 in 2025 (n 20, CI −0.43 to +0.52; shuffle p 0.010). Snaps do not explain 2025: rookie-season snaps (about 450–470) and games (14–15) match across classes, and the 2023 and 2024 classes show the link as rookies (−0.47, n 17; −0.67, n 19) and again in the 2025 season (−0.56 each, n 17 and 19). The 2025 slide drill was recorded shorter: median 12.1 s against 15.8–16.0 s, 1.7 against 3.3–3.4 speed peaks, 4.1 against 6.3–6.4 yd of lateral travel, mean peak acceleration 4.86 against 5.98 and 6.11 yd/s². The other six OL drills ran within 9% of their earlier length, so this is not the same instrument; why is not in the data. Without 2025 the link is −0.57 (n 46), a cut chosen after seeing the data. Treat it as a hypothesis; the 2026 class is the real test.
 
 ![Figure 5](figs/fig5_ol_slide_reversal.png)
 
@@ -67,10 +67,10 @@ Table 2 asks the scouting question directly: choose the best Combine test using 
 
 *Table 2. Held-out gain in R² from adding the best Combine test to a size-only model (tests that run the expected way, measured for 80%+ of players). With 5 outcomes, only bold rows clear 0.05/5.*
 
-The line rows are negative, and the test chosen in two classes points the other way in the third. For the defensive line, the 40's pressure link sits mostly in the 2023 class (+0.40 within class, against +0.15 and +0.10). For the offensive line, the slide drill carries over when 2023 is held out but not to 2025, and when 2024 is held out a different drill gets chosen and reverses. Naming one test in advance does only a little better (+0.03 for the DL 40; +0.07 for the slide drill, itself chosen after seeing all three classes). Read the line drills as leads that do not hold up out of sample yet; the 2026 class is the test.
+The line rows are negative: the test chosen in two classes points the other way in the third. For the defensive line, the 40's pressure link sits mostly in 2023 (+0.40 within class, against +0.15 and +0.10). For the offensive line, the slide drill carries over when 2023 is held out but not to 2025, and when 2024 is held out a different drill gets chosen and reverses. Naming one test in advance does little better (+0.03 for the DL 40; +0.07 for the slide drill, itself chosen after seeing all three classes). Read the line drills as leads; the 2026 class is the test.
 
 ## 4. Defensive backs
-None of the 8 DB cells (tackle and tackle-for-loss rates; n about 62) reaches p < 0.05 (best q 0.53): **NOT DETECTED (low power)**. With about 62 backs, only links of ρ 0.37 or more are seen 8 times in 10.
+None of the 8 DB cells (tackle and tackle-for-loss rates; n about 62) reaches p < 0.05 (best q 0.53): **NOT DETECTED (low power)**. MDE 0.37.
 
 ## Methods and limitations
 - **Correlation, not cause.** No blocker or quarterback tracks are linked, so pressure results also reflect teammates and schemes.
