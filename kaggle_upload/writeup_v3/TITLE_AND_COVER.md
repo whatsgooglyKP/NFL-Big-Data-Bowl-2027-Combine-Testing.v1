@@ -14,4 +14,4 @@ Open Track is $45,000 (3 finalists at $10,000, 3 runners-up at $5,000) and has n
 
 **Cover / Card and Thumbnail Image (Kaggle slot is 560 × 280, 2:1):** upload `v3/kaggle_thumbnail_2x1.png` (exact 1120 × 560, green left / red right). For LinkedIn, X, or the Media Gallery, use `v3/social_thumbnail_v3.png` (1600 × 900, 16:9, same green/red palette).
 
-**Attach:** the public notebook kevinpolymath/read-the-combine-through-body-size, now version 6 (the v3 notebook; Kaggle run COMPLETE, GATE PASS, 6 figures, 12/01/2026). The writeup line "The attached public notebook (version 6) recomputes every number here" is true. `v2/` and `kaggle_upload/kernel_v2/` remain the version-4 backup.
+**Attach:** the public notebook kevinpolymath/read-the-combine-through-body-size, now version 7 (Kaggle run COMPLETE, GATE PASS, 6 figures incl. 2-panel Figure 5, 12/02/2026). The writeup line "The attached public notebook (version 7) recomputes every number here" is true. `v2/` and `kaggle_upload/kernel_v2/` remain the version-4 backup.
