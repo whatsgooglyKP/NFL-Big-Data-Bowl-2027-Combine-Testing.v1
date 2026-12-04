@@ -1034,3 +1034,23 @@ Kevin asked why the 2025 OL class was flat on the 5-yard slide-drill link, then 
 
 **Drive** (folder `1N6GSkQOvCFBzObyTuQ-a8lSkqqNkEDQP`): paste-ready markdown `1WU9Lsvz4p1lhbNhjF-xvayZNRO8D29E2`, Google Doc `1du3c0qg_CJ_6OBaEoNgnNTJLSIwR9-31kvHb39L0Xn4`, notebook `1xmJxHbSfBSW0HehhyopIiTOUh4bDG9HX`, upgraded Figure 5 `1nn6P8I9D2rukWKQmNPyZW0IBwkTKROrj` (https://drive.google.com/file/d/1nn6P8I9D2rukWKQmNPyZW0IBwkTKROrj/view). The prior Figure 5 id `1vG6hNRRAC0KFa58uppzoygZOenN3llWq` was left in place as the earlier 4-panel original.
 
+
+## 12/04/2026 (America/New_York) — NBDB-12: protocol-adjusted OL slide-drill metric, Figure 7, 3-cone and short-shuttle audit
+
+Kevin asked for a metric that puts the 2025 OL slide drill on the same footing as 2023 and 2024, using max instantaneous acceleration and possibly jerk. Code in `nbdb12/` (aggregate outputs only in `nbdb12/out/`), Figure 7 at `kaggle_upload/writeup_v3/figs/fig7_ol_slide_adjusted.png`, paragraph at `kaggle_upload/writeup_v3/fig7_paragraph.md`. Not pushed to Kaggle. The old metric was reproduced exactly (ρ −0.50 pooled, n 66; −0.43, −0.76, +0.04 by class).
+
+**Answer in one line.** Adjusting makes the 2025 numbers line up but the pressures link does not come with them. The primary, first push-off peak acceleration, is NOT DETECTED (low power): pooled size-adjusted ρ −0.16 (95% CI −0.40 to +0.11, n 66, MDE 0.36); by class −0.32 (n 23), −0.36 (n 23), +0.14 (n 20), MDE 0.57–0.60.
+
+**Why.** The old whole-drill peak never happens in the first push-off (0 of 120 linemen). It happens in later push-offs (about 5 per drill in 2023–24, 4 in 2025), and the first-push-off value barely tracks it (ρ 0.07 to 0.22 by class).
+
+**Distributions (2025 vs the 2023–24 average, in SDs, all 120 linemen with a slide drill).** Old whole drill −1.26 (CI −1.56 to −0.94). First push-off −0.10 (−0.49 to +0.30), so the offset closes. Common 10.8-s window −1.19 (−1.52 to −0.87), so truncating to a shared length does not close it. Within-class percentiles are 0 by construction.
+
+**Versions tried: 8** (old reference, first push-off accel [PRIMARY, named first], smoothed first push-off accel, speed-based jerk, position-based jerk, common 10.8-s window, percentile of old, percentile of primary). Pooled size-adjusted ρ vs pressure rate: −0.50 (old), −0.16, −0.09, −0.12, −0.03, −0.40 [−0.59, −0.15], −0.43, −0.18. BH q over the 7 new: only the common window (0.004) and the old-metric percentile (0.002) pass, and both keep using the later push-offs. 2025 ρ by version (raw): old +0.04, first push-off +0.14, smoothed +0.31, jerk −0.16, position jerk +0.10, common window +0.04. Every 2025 interval includes 0 (NOT DETECTED (low power), MDE 0.60). Gap of 2025 minus the 2023–24 average ρ: old +0.63 (permutation p 0.010), first push-off +0.48 (p 0.063), common window +0.53 (p 0.031).
+
+**Older classes only (2023+24, n 46, size-adjusted).** Old −0.57 (−0.75 to −0.30), common window −0.41 (−0.64 to −0.10), first push-off −0.26 (−0.53 to +0.12, NOT DETECTED (low power), MDE 0.43).
+
+**Jerk is not usable.** One recorded attempt per lineman, so rep-to-rep reliability is not available. Substitute: agreement between push-offs within the drill. Jerk, first vs second push-off ρ 0.05 (n 120); second vs third 0.37. Acceleration, first vs second 0.22; second vs third 0.31. Speed and position channels agree on jerk (ρ 0.72), which only shows the two share the same underlying track. Noise per sample is about 0.03 yd/s, but third-derivative amplification at 10 Hz swamps the spread between players. Jerk pooled ρ −0.12 (CI −0.36 to +0.13) and −0.03 for the position version: NOT DETECTED (low power).
+
+**3-cone and short-shuttle audit (tracking medians, 2025 vs 2023–24 average).** Slide drill (positive control): duration 0.76, path 0.62, speed peaks 0.5. 3-cone: duration 1.01 (7.9 vs 7.8 s), path 0.97, lateral and long extents 0.99–1.01, but counted speed peaks (prominence 1.5 yd/s) fall from 2.6/2.5 to 2.1 per attempt, top speed 6.6 vs 6.3 yd/s, peak acceleration 6.17 vs 6.5/6.4 yd/s² (p 0.001). That is a small speed-profile shift, not a re-cut drill; official 3-cone time medians 7.31, 7.31, 7.22 s. Short shuttle: duration 0.99, path 1.00, extents 0.86–1.00, peaks equal, peak acceleration 0.99: no change. The same holds inside OL, DL, DB, WR. Treat 3-cone acceleration metrics with mild caution, not stopwatch times.
+
+**Reading.** The 2025 slide drill is a shorter, different run, and no re-scaling recovers a comparable pressures link from it. The old link in 2023 and 2024 stays a lead (supported by the common-window version), and 2026 rookies remain the real test. Draft slot, pick and round not used.
