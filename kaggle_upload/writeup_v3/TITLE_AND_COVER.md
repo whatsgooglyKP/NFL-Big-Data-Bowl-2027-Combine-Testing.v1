@@ -10,7 +10,7 @@
 
 Open Track is $45,000 (3 finalists at $10,000, 3 runners-up at $5,000) and has no student-status restriction. University Track is the other $45,000 entry track (same prize split) for eligible student teams. The $10,000 Grand Prize is awarded later, in person, to one of the six invited finalists — it is not a third entry track.
 
-**Body:** paste `writeup_for_kaggle.md` (no H1; the title goes in the form's title field). Upload `figs/fig1`–`fig6` where the `![Figure n]` lines sit.
+**Body:** paste `writeup_for_kaggle.md` (no H1; the title goes in the form's title field). Upload `figs/fig1`–`fig7` where the `![Figure n]` lines sit (or paste the raw GitHub image URLs so the figures survive if a prior writeup was deleted).
 
 **Cover / Card and Thumbnail Image (Kaggle slot is 560 × 280, 2:1):** upload `v3/kaggle_thumbnail_2x1.png` (exact 1120 × 560, green left / red right). For LinkedIn, X, or the Media Gallery, use `v3/social_thumbnail_v3.png` (1600 × 900, 16:9, same green/red palette).
 
