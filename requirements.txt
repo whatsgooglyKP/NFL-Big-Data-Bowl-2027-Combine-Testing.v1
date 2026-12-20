@@ -1,0 +1,16 @@
+# Core scientific & modeling stack for NFL Big Data Bowl 2027 analysis
+numpy>=1.26,<3
+pandas>=2.1,<3
+pyarrow>=14.0
+scipy>=1.11
+scikit-learn>=1.3
+statsmodels>=0.14
+matplotlib>=3.8
+seaborn>=0.13
+Pillow>=10.0
+
+# Optional Bayesian hierarchical & document export helpers
+pymc>=5.10
+pytensor>=2.18
+arviz>=0.17
+pypandoc>=1.13
